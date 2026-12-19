@@ -113,7 +113,9 @@ class TestSubtraction:
 
     def test_subtract_positive_numbers(self):
         """Test subtracting positive numbers."""
-        # TODO: Implement
+        calc = Calculator()
+        result = calc.subtract(5, 3)
+        assert result == 2
 
 
 class TestMultiplication:
@@ -121,7 +123,9 @@ class TestMultiplication:
 
     def test_multiply_positive_numbers(self):
         """Test multiplying positive numbers."""
-        # TODO: Implement
+        calc = Calculator()
+        result = calc.multiply(5, 3)
+        assert result == 15
 
 
 class TestDivision:
@@ -129,7 +133,14 @@ class TestDivision:
 
     def test_divide_positive_numbers(self):
         """Test dividing positive numbers."""
-        # TODO: Implement
+        calc = Calculator()
+        result = calc.divide(5, 2)
+        assert result == 2.5
+
+    def test_divide_by_zero(self):
+        calc = Calculator()
+        with pytest.raises(ValueError, match="^Cannot divide by zero$"):
+            calc.divide(5, 0)
 
 
 
